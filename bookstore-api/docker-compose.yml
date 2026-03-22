@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    container_name: bookstore-api
+    depends_on:
+      - postgres
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: bookstore
+      DB_USER: postgres
+      DB_PASSWORD: password
+    ports:
+      - "8080:8080"
+
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    restart: always
+    environment:
+      POSTGRES_DB: bookstore
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
